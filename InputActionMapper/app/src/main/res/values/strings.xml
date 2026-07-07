@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Input Action Mapper</string>
+    <string name="accessibility_service_label">Input Action Mapper Service</string>
+    <string name="accessibility_service_description">Detects mouse/pointer button triggers and performs a tap at a mapped screen coordinate. Enable this to let the app dispatch automated taps for your saved mappings.</string>
+
+    <!-- Screens -->
+    <string name="title_mappings">Action Mappings</string>
+    <string name="title_settings">Settings</string>
+    <string name="add_mapping">Add mapping</string>
+    <string name="edit_mapping">Edit mapping</string>
+    <string name="delete">Delete</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="next">Next</string>
+    <string name="back">Back</string>
+
+    <!-- Add flow -->
+    <string name="step_choose_trigger">Step 1 of 2 · Choose trigger</string>
+    <string name="step_choose_coords">Step 2 of 2 · Choose coordinates</string>
+    <string name="trigger_left">Left Click</string>
+    <string name="trigger_right">Right Click</string>
+    <string name="trigger_middle">Middle Click</string>
+    <string name="hint_x">X coordinate (0–2560)</string>
+    <string name="hint_y">Y coordinate (0–1440)</string>
+
+    <!-- Settings -->
+    <string name="enable_service">Enable action mapper service</string>
+    <string name="service_running">Service status: running</string>
+    <string name="service_stopped">Service status: stopped</string>
+    <string name="open_accessibility_settings">Open Accessibility settings</string>
+    <string name="test_action">Run test action</string>
+
+    <!-- Feedback -->
+    <string name="saved">Mapping saved</string>
+    <string name="deleted">Mapping deleted</string>
+    <string name="error_invalid_coords">Coordinates must be within 0–2560 (x) and 0–1440 (y)</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+    <string name="no_mappings">No mappings yet. Tap + to add one.</string>
+</resources>

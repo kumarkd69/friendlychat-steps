@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  flagSendMotionEvents (API 34+) lets the service observe pointer MotionEvents so it
+  can react to mouse-button triggers. It is ignored on older platforms, where the
+  in-app Test button / broadcast trigger is used to exercise the mapping instead.
+-->
+<accessibility-service
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/accessibility_service_description"
+    android:accessibilityEventTypes="typeAllMask"
+    android:accessibilityFeedbackTypes="feedbackGeneric"
+    android:accessibilityFlags="flagDefault|flagSendMotionEvents"
+    android:canPerformGestures="true"
+    android:canRetrieveWindowContent="true"
+    android:notificationTimeout="100" />
