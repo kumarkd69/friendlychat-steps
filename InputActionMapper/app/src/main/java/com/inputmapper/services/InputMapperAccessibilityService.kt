@@ -55,6 +55,8 @@ class InputMapperAccessibilityService : AccessibilityService() {
         repository = ActionMappingRepository(AppDatabase.getInstance(this).actionMappingDao())
         isRunning = true
 
+        enableMotionEventsIfSupported()
+
         // The trigger broadcast is sent by this same app (Settings "Run test action"), so the
         // receiver is intentionally NOT exported.
         val filter = IntentFilter(ACTION_TRIGGER)
@@ -65,6 +67,23 @@ class InputMapperAccessibilityService : AccessibilityService() {
             registerReceiver(triggerReceiver, filter)
         }
         Log.i(TAG, "Accessibility service connected and listening")
+    }
+
+    /**
+     * On API 34+ enable pointer MotionEvent delivery (from the mouse) so [onMotionEvent] fires.
+     * Done at runtime with a version guard to keep the manifest config buildable on all platforms.
+     */
+    private fun enableMotionEventsIfSupported() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) return
+        try {
+            val info = serviceInfo ?: return
+            info.flags = info.flags or android.accessibilityservice.AccessibilityServiceInfo.FLAG_SEND_MOTION_EVENTS
+            info.setMotionEventSources(android.view.InputDevice.SOURCE_MOUSE)
+            serviceInfo = info
+            Log.i(TAG, "Motion event delivery enabled (API ${Build.VERSION.SDK_INT})")
+        } catch (t: Throwable) {
+            Log.e(TAG, "Could not enable motion events", t)
+        }
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
